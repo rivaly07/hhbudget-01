@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Hearth &amp; Ledger</title>
+<meta name="description" content="The Alvarez family budget at a glance: income, spending, envelopes, bills due and savings goals.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body class="site">
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M6 29V13.4C6 7.7 10.5 3 16 3s10 4.7 10 10.4V29" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M16 24.5c-3.4 0-5.6-2.2-5.6-5.1 0-2.4 1.7-4 3-5.6.7-.9 1.2-1.9 1.4-3 2.3 1.1 4.2 3 4.7 5.2.2.9.1 1.8-.2 2.6 1.2-.3 2.1-1 2.6-1.9.5 1 .7 2 .7 2.7 0 2.9-2.2 5.1-6.6 5.1Z" fill="currentColor"/>
+      </svg>
+      <span class="brand__text"><strong>Hearth &amp; Ledger</strong><span>Cedar Lane, Portland</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" data-nav="dashboard">Dashboard</a>
+      <a href="transactions.html" data-nav="transactions">Transactions</a>
+      <a href="budgets.html" data-nav="budgets">Budgets</a>
+      <a href="bills.html" data-nav="bills">Bills</a>
+      <a href="goals.html" data-nav="goals">Goals</a>
+      <a href="report.html" data-nav="report">Report</a>
+    </nav>
+    <span class="topbar__today" data-today></span>
+  </div>
+</header>
+
+<main class="page page--dash">
+  <section class="pagehead">
+    <div class="pagehead__title">
+      <p class="eyebrow">Household budget</p>
+      <h1 id="page-title">October at a glance</h1>
+      <p class="lede" id="page-lede">Four people, one pot of money, and a plan we can keep.</p>
+    </div>
+    <div class="pagehead__tools">
+      <div class="monthbar" data-monthbar></div>
+      <a class="btn btn--primary" href="transactions.html">Add a transaction</a>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="Month totals"></section>
+
+  <div class="dashgrid">
+    <section class="card dashgrid__env" aria-labelledby="env-title">
+      <div class="card__head">
+        <h2 class="card__title" id="env-title">Envelopes</h2>
+        <span class="card__sub" id="env-sub"></span>
+      </div>
+      <div id="envelopes"></div>
+      <div class="card__foot">
+        <span id="env-foot"></span>
+        <a href="budgets.html">All envelopes →</a>
+      </div>
+    </section>
+
+    <section class="card dashgrid__donut" aria-labelledby="donut-title">
+      <div class="card__head">
+        <h2 class="card__title" id="donut-title">Where it went</h2>
+        <span class="card__sub" id="donut-sub"></span>
+      </div>
+      <div id="donut"></div>
+    </section>
+
+    <section class="card dashgrid__bills" aria-labelledby="bills-title">
+      <div class="card__head">
+        <h2 class="card__title" id="bills-title">Upcoming bills</h2>
+        <span class="card__sub" id="bills-sub"></span>
+      </div>
+      <div id="bills"></div>
+      <div class="card__foot">
+        <span id="bills-foot"></span>
+        <a href="bills.html">All bills →</a>
+      </div>
+    </section>
+
+    <section class="card dashgrid__recent" aria-labelledby="recent-title">
+      <div class="card__head">
+        <h2 class="card__title" id="recent-title">Recent transactions</h2>
+        <span class="card__sub" id="recent-sub"></span>
+      </div>
+      <div id="recent"></div>
+      <div class="card__foot">
+        <span id="recent-foot"></span>
+        <a href="transactions.html">Full ledger →</a>
+      </div>
+    </section>
+
+    <section class="card dashgrid__goals" aria-labelledby="goals-title">
+      <div class="card__head">
+        <h2 class="card__title" id="goals-title">Savings goals</h2>
+        <span class="card__sub" id="goals-sub"></span>
+      </div>
+      <div id="goals"></div>
+      <div class="card__foot">
+        <span id="goals-foot"></span>
+        <a href="goals.html">Goals →</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="sitefoot">
+  <div class="sitefoot__inner">
+    <span>Hearth &amp; Ledger · the Alvarez family · all figures in US dollars</span>
+    <span>Built for the make.fun household-budget bounty · saved in this browser only</span>
+  </div>
+</footer>
+
+<script type="module" src="js/page-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+  {
+    "file": "1-dashboard.jpg",
+    "path": "index.html",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "note": "Cover: October dashboard with KPIs, envelopes, donut, bills, ledger and goals in one screen."
+  },
+  {
+    "file": "2-budgets.jpg",
+    "path": "budgets.html",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "note": "Envelope budgets: income, assigned and unassigned, ten limits with inline editors, one over-budget warning."
+  },
+  {
+    "file": "3-goals.jpg",
+    "path": "goals.html",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "note": "Savings goals: four rings with saved, target, projected finish and contribute/withdraw controls."
+  },
+  {
+    "file": "4-dashboard-phone.jpg",
+    "path": "index.html",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "note": "The dashboard in a phone viewport: scrollable nav row, stacked cards, tables as label/value blocks."
+  }
+]

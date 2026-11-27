@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactions · Hearth &amp; Ledger</title>
+<meta name="description" content="The full household ledger: filter by month, envelope or payee, add, edit and delete transactions.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body class="site">
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" href="index.html">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M6 29V13.4C6 7.7 10.5 3 16 3s10 4.7 10 10.4V29" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M16 24.5c-3.4 0-5.6-2.2-5.6-5.1 0-2.4 1.7-4 3-5.6.7-.9 1.2-1.9 1.4-3 2.3 1.1 4.2 3 4.7 5.2.2.9.1 1.8-.2 2.6 1.2-.3 2.1-1 2.6-1.9.5 1 .7 2 .7 2.7 0 2.9-2.2 5.1-6.6 5.1Z" fill="currentColor"/>
+      </svg>
+      <span class="brand__text"><strong>Hearth &amp; Ledger</strong><span>Cedar Lane, Portland</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" data-nav="dashboard">Dashboard</a>
+      <a href="transactions.html" data-nav="transactions">Transactions</a>
+      <a href="budgets.html" data-nav="budgets">Budgets</a>
+      <a href="bills.html" data-nav="bills">Bills</a>
+      <a href="goals.html" data-nav="goals">Goals</a>
+      <a href="report.html" data-nav="report">Report</a>
+    </nav>
+    <span class="topbar__today" data-today></span>
+  </div>
+</header>
+
+<main class="page">
+  <section class="pagehead">
+    <div class="pagehead__title">
+      <p class="eyebrow">Ledger</p>
+      <h1>Every line, in one place</h1>
+      <p class="lede">Filter the month, find a payee, correct a mistake. The whole household reads from this list.</p>
+    </div>
+    <div class="pagehead__tools">
+      <div class="monthbar" data-monthbar></div>
+      <button class="btn" type="button" id="export-csv">Export CSV</button>
+    </div>
+  </section>
+
+  <div class="grid-two">
+    <section class="card" aria-labelledby="ledger-title">
+      <div class="card__head">
+        <h2 class="card__title" id="ledger-title">Transactions</h2>
+        <span class="card__sub" id="ledger-count"></span>
+      </div>
+
+      <div class="filters">
+        <div class="field">
+          <label for="filter-category">Envelope</label>
+          <select id="filter-category"></select>
+        </div>
+        <div class="field">
+          <label for="filter-account">Account</label>
+          <select id="filter-account"></select>
+        </div>
+        <div class="field field--search">
+          <label for="filter-search">Search</label>
+          <input id="filter-search" type="search" placeholder="Payee or note" autocomplete="off">
+        </div>
+        <button class="btn btn--sm" type="button" id="filter-clear">Clear</button>
+      </div>
+
+      <div id="ledger"></div>
+      <div class="card__foot">
+        <span id="ledger-foot"></span>
+        <span id="ledger-net" class="num"></span>
+      </div>
+    </section>
+
+    <aside class="stack">
+      <section class="card" aria-labelledby="add-title">
+        <div class="card__head">
+          <h2 class="card__title" id="add-title">Add a transaction</h2>
+          <span class="card__sub">writes to the ledger</span>
+        </div>
+        <form id="add-form" class="form-grid" novalidate>
+          <div class="field">
+            <label for="add-date">Date</label>
+            <input id="add-date" name="date" type="date" required>
+          </div>
+          <div class="field field--span2">
+            <label for="add-payee">Payee</label>
+            <input id="add-payee" name="payee" type="text" placeholder="Village Market" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="add-category">Envelope</label>
+            <select id="add-category" name="category"></select>
+          </div>
+          <div class="field">
+            <label for="add-account">Account</label>
+            <select id="add-account" name="account"></select>
+          </div>
+          <div class="field">
+            <label for="add-direction">Direction</label>
+            <select id="add-direction" name="direction">
+              <option value="out">Money out</option>
+              <option value="in">Money in</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="add-amount">Amount (USD)</label>
+            <input id="add-amount" name="amount" type="number" step="0.01" min="0.01" placeholder="42.50" required>
+          </div>
+          <div class="field field--span2">
+            <label for="add-note">Note (optional)</label>
+            <input id="add-note" name="note" type="text" placeholder="Weekly shop" autocomplete="off">
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">Add transaction</button>
+            <span class="form-hint" id="add-hint">saves to this browser</span>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="monthbox-title">
+        <div class="card__head">
+          <h2 class="card__title" id="monthbox-title">Month at a glance</h2>
+          <span class="card__sub" id="monthbox-sub"></span>
+        </div>
+        <div id="monthbox"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="sitefoot">
+  <div class="sitefoot__inner">
+    <span>Hearth &amp; Ledger · the Alvarez family · all figures in US dollars</span>
+    <span>Built for the make.fun household-budget bounty · saved in this browser only</span>
+  </div>
+</footer>
+
+<script type="module" src="js/page-transactions.js"></script>
+</body>
+</html>
