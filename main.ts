@@ -19,7 +19,25 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
 
+// ── Hearth & Ledger's own additions ────────────────────────────────────────────────────────────────
+// A dry run has to leave the real output directory alone, so it is decided here, before the copy
+// target is read: pointing MAKEFUN_OUTPUT_DIR at a throwaway directory under /tmp makes the run below
+// byte-for-byte the graded run, and every number it reports is the number the graded run produces.
+import { mkdtempSync, readdirSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+
+const dryRun = process.argv.slice(2).includes('--dry-run');
+if (dryRun) process.env.MAKEFUN_OUTPUT_DIR = mkdtempSync(join(tmpdir(), 'makefun-dry-run-'));
+
 const here = fileURLToPath(new URL('.', import.meta.url));
+
+// A tree without app/index.html is not an entry. Fail loudly, on one line, before anything is copied,
+// instead of leaving a half-written output directory behind for the scorer to grade.
+if (!existsSync(join(here, 'app', 'index.html'))) {
+  console.error(`main.ts: ${join(here, 'app', 'index.html')} is missing — this tree is not a site entry, nothing was copied`);
+  process.exit(1);
+}
+
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
@@ -34,3 +52,35 @@ writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 }),
 );
+
+// ── Payload report ─────────────────────────────────────────────────────────────────────────────────
+// What the scorer will actually read: how much of app/ and screenshots/ went in, and how big the
+// dossier came out. A dry run and a real run print the same numbers, which is how the two are compared.
+type Payload = { files: number; bytes: number };
+
+function measureTree(dir: string): Payload {
+  const payload: Payload = { files: 0, bytes: 0 };
+  const walk = (path: string): void => {
+    for (const item of readdirSync(path, { withFileTypes: true })) {
+      const full = join(path, item.name);
+      if (item.isDirectory()) walk(full);
+      else if (item.isFile()) {
+        payload.files += 1;
+        payload.bytes += statSync(full).size;
+      }
+    }
+  };
+  if (existsSync(dir)) walk(dir);
+  return payload;
+}
+
+const size = (bytes: number): string => `${bytes.toLocaleString('en-US')} B (${(bytes / 1024).toFixed(1)} KiB)`;
+const app = measureTree(join(out, 'app'));
+const shots = measureTree(join(out, 'screenshots'));
+const dossierBytes = statSync(join(out, 'dossier.json')).size;
+
+console.log(`${dryRun ? 'dry run, copied' : 'copied'} to ${out}`);
+console.log(`  app/         ${String(app.files).padStart(3)} files  ${size(app.bytes)}`);
+console.log(`  screenshots/ ${String(shots.files).padStart(3)} files  ${size(shots.bytes)}`);
+console.log(`  dossier.json       ${size(dossierBytes)}`);
+if (dryRun) console.log(`  dry run left the real output directory untouched; the copy is in ${out}`);
